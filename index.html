@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .message {
+            margin-top: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Registration Form -->
+    <div class="container">
+
+        <h2>Register Account</h2>
+
+        <!-- Username Input -->
+        <input type="text" id="username" placeholder="Enter Username">
+
+        <!-- Password Input -->
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <!-- Register Button -->
+        <button onclick="validateForm()">Register</button>
+
+        <!-- Validation Message -->
+        <div class="message" id="message"></div>
+
+    </div>
+
+    <script>
+        // Function for validating user registration
+        function validateForm() {
+
+            const password = document.getElementById('password').value;
+            const message = document.getElementById('message');
+
+            // Check password length
+            if (password.length < 8) {
+                message.innerHTML = 'Password must be at least 8 characters.';
+                message.style.color = 'red';
+                return;
+            }
+
+            // Check if password only contains numbers
+            if (/^\d+$/.test(password)) {
+                message.innerHTML = 'Password should not contain only integers.';
+                message.style.color = 'red';
+                return;
+            }
+
+            // Check uppercase and lowercase combination
+            if (!( /[A-Z]/.test(password) && /[a-z]/.test(password) )) {
+                message.innerHTML = 'Password must contain uppercase and lowercase letters.';
+                message.style.color = 'red';
+                return;
+            }
+
+            // Successful registration
+            message.innerHTML = 'Registration Successful!';
+            message.style.color = 'green';
+        }
+    </script>
+
+</body>
+</html>
